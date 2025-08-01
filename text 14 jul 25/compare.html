@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head><title>Compare Products</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    select {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+    }
+
+    table {
+      margin: 30px auto;
+      border-collapse: collapse;
+      width: 80%;
+      max-width: 600px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    td:first-child {
+      font-weight: bold;
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Compare Products</h2>
+
+  <select id="p1">
+    <option value="">Product 1</option>
+    <option value="0">Rolex Submariner</option>
+    <option value="1">Omega Speedmaster</option>
+    <option value="2">Tag Heuer Carrera</option>
+    <option value="3">Seiko Presage</option>
+  </select>
+
+  <select id="p2">
+    <option value="">Product 2</option>
+    <option value="0">Rolex Submariner</option>
+    <option value="1">Omega Speedmaster</option>
+    <option value="2">Tag Heuer Carrera</option>
+    <option value="3">Seiko Presage</option>
+ 
+  </select>
+
+  <div id="result"></div>
+
+  <script>
+    let products = [
+      { name: "Rolex Submariner", price: " $8,500", Color: "Black Dial with Silver Bracelet" },
+      { name: "Omega Speedmaster", price: " $6,000", color: "Black Dial with Black Leather Strap" },
+      { name: "Tag Heuer Carrera", price: "$3,200", color: "Blue Dial with Stainless Steel Strap" },
+      { name: "Seiko Presage", price: "$550", color: "White Dial with Brown Leather Strap" }
+    ];
+
+    p1.onchange = p2.onchange = function () {
+      let x = products[p1.value - 1], y = products[p2.value - 1];
+      if (!x || !y) return;
+
+      result.innerHTML = `
+        <table border="1" cellpadding="5">
+          <tr>
+            <th>Feature</th>
+            <th>${x.name}</th>
+            <th>${y.name}</th>
+          </tr>
+          <tr>
+            <td>Price</td>
+            <td>${x.price}</td>
+            <td>${y.price}</td>
+          </tr>
+          <tr>
+            <td>Color</td>
+            <td>${x.color}</td>
+            <td>${y.color}</td>
+          </tr>
+        </table>
+      `;
+    };
+  </script>
+</body>
+</html>

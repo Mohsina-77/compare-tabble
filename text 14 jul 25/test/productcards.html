@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfume Products</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+
+    .buttons {
+      margin-bottom: 20px;
+    }
+
+    .buttons button {
+      margin-right: 10px;
+      padding: 10px 15px;
+      font-size: 14px;
+      border: none;
+      background-color: #eee;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .buttons button:hover {
+      background-color: #ddd;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px;
+      width: 220px;
+      display: inline-block;
+      vertical-align: top;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .card h1 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .card h2 {
+      color: #c00;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Perfume Product Categories</h1>
+
+  <div class="buttons">
+    <button onclick="filter('all')">All</button>
+    <button onclick="filter('floral')">Floral</button>
+    <button onclick="filter('woody')">Woody</button>
+    <button onclick="filter('fresh')">Fresh</button>
+    <button onclick="filter('sweet')">Sweet</button>
+    <button onclick="filter('musky')">Musky</button>
+  </div>
+
+  <div id="container"></div>
+
+  <script>
+    var cardsData = [];
+    fetch('data.json')
+    .then(res =>res.json())
+    .then(data =>{
+      cardsData=data
+      displaycard(cardsData)
+    }
+
+    )
+
+    const container = document.getElementById('container');
+
+    function displaycard(cards) {
+      let cardhtml = '';
+
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        cardhtml += `
+          <div class="card">
+            <h1>${card.title}</h1>
+            <p>${card.description}</p>
+            <h2>Rs ${card.price}</h2>
+          </div>
+        `;
+      }
+
+      container.innerHTML = cardhtml;
+    }
+
+    displaycard(cardsData); // show all by default
+
+    function filter(category) {
+      if (category === "all") {
+        displaycard(cardsData);
+      } else {
+        const filteredCards = cardsData.filter(card => card.category === category);
+        displaycard(filteredCards);
+      }
+    }
+  </script>
+</body>
+</html>

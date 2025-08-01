@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="detail">
+        <h1 id="Productname"></h1>
+        <p id="Productprice"></p>
+    </div>
+    <script>
+        let Products =[];
+        fetch('data.json')
+        .then(res =>res.json())
+        .then(data=>{
+            Products=data
+
+            let ProductImage = document.getElementById("productImage");
+            let ProductName = document.getElementById("productImage");
+            let Productprice = document.getElementById("productImage");
+
+            let queryUrl = new URLSearchParams(window.location.search);
+            let paramId = queryUrl.get("id");
+
+
+            if(paramId !== null){
+                ProductName.textContent = Products[paramId].tittle;
+                ProductDescription.textContent = Products[paramId].description;
+                Productprice.textContent = Products[paramId].price;
+
+            }
+            
+        })
+      
+    </script>
+</body>
+</html>

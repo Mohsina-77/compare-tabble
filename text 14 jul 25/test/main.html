@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfume Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f2f2f2; margin:0; padding:20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 20px; }
+    .card {
+      background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer; transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h2 { margin-top: 0; }
+    .card h3 { color: #007b5e; }
+  </style>
+</head>
+<body>
+  <h1>Perfume Collection</h1>
+  <div id="main" class="grid"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Rose Perfume", price: 1200, description: "A floral scent with long-lasting freshness." },
+      { id: 2, name: "Oud Elegance", price: 2500, description: "Strong and woody fragrance for special occasions." },
+      { id: 3, name: "Vanilla Mist", price: 1500, description: "Sweet vanilla aroma that lingers all day." },
+      { id: 4, name: "Citrus Splash", price: 999, description: "Fresh citrus scent for daily wear." },
+      { id: 5, name: "Ocean Breeze", price: 1100, description: "Cool aquatic scent for a refreshing feel." },
+      { id: 6, name: "Amber Love", price: 1350, description: "Warm amber notes blended with musk." },
+      { id: 7, name: "Musk Night", price: 1600, description: "Deep musky scent for evening wear." },
+      { id: 8, name: "Blossom Charm", price: 1150, description: "Light floral fragrance perfect for spring." },
+      { id: 9, name: "Tropical Touch", price: 1450, description: "Fruity and playful tropical essence." },
+      { id: 10, name: "Spicy Flame", price: 1700, description: "A spicy scent with a bold attitude." },
+      // ... include all products here or import from JSON
+    ];
+
+    const main = document.getElementById('main');
+
+    function renderCards() {
+      main.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h2>${p.name}</h2>
+          <p>${p.description}</p>
+          <h3>Price: Rs ${p.price}</h3>
+        `;
+
+        // On click, go to details page with product id in URL
+        card.addEventListener('click', () => {
+          window.location.href = `details.html?id=${p.id}`;
+        });
+
+        main.appendChild(card);
+      });
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

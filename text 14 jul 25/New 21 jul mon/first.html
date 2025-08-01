@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfume Products</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .filter-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 10px;
+      margin: 0 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .card h3 {
+      margin-top: 15px;
+      color: #007b5e;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Perfume Collection</h1>
+
+  <div class="filter-container">
+    <input type="text" id="searchInput" placeholder="Search perfume name...">
+    <select id="priceFilter">
+      <option value="all">All Prices</option>
+      <option value="low">Under Rs 1000</option>
+      <option value="mid">Rs 1000 - Rs 2000</option>
+      <option value="high">Above Rs 2000</option>
+    </select>
+  </div>
+
+  <div id="main" class="grid"></div>
+
+  <script>
+     var cardsData =[];
+      fetch('data.json')
+      .then(res <= res.json())
+      .then (data=>{
+        cardsData=data
+        displaycard(cardsData)
+      })
+     
+
+    const main = document.getElementById('main');
+    const searchInput = document.getElementById('searchInput');
+    const priceFilter = document.getElementById('priceFilter');
+
+    function renderCards(filteredProducts) {
+      main.innerHTML = '';
+      if (filteredProducts.length === 0) {
+        main.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">No products found.</p>';
+        return;
+      }
+      for (const product of filteredProducts) {
+        main.innerHTML += `
+          <div class="card">
+            <h2>${product.name}</h2>
+            <p>${product.description}</p>
+            <h3>Price: Rs ${product.price}</h3>
+          </div>
+        `;
+      }
+    }
+
+    function applyFilters() {
+      const searchText = searchInput.value.toLowerCase();
+      const priceOption = priceFilter.value;
+
+      const filtered = products.filter(p => {
+        const matchesName = p.name.toLowerCase().includes(searchText);
+        let matchesPrice = true;
+
+        if (priceOption === 'low') {
+          matchesPrice = p.price < 1000;
+        } else if (priceOption === 'mid') {
+          matchesPrice = p.price >= 1000 && p.price <= 2000;
+        } else if (priceOption === 'high') {
+          matchesPrice = p.price > 2000;
+        }
+
+        return matchesName && matchesPrice;
+      });
+
+      renderCards(filtered);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    priceFilter.addEventListener('change', applyFilters);
+
+    // Initial render
+    renderCards(products);
+  </script>
+</body>
+</html>

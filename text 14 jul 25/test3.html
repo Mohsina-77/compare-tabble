@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfume Products</title>
+  <style>
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px;
+      width: 200px;
+      display: inline-block;
+      text-align: center;
+      font-family: sans-serif;
+      background-color: #f9f9f9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="main"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Rose Perfume", price: 1200, description: "A floral scent with long-lasting freshness." },
+      { id: 2, name: "Oud Elegance", price: 2500, description: "Strong and woody fragrance for special occasions." },
+      { id: 3, name: "Vanilla Mist", price: 1500, description: "Sweet vanilla aroma that lingers all day." },
+      { id: 4, name: "Citrus Splash", price: 999, description: "Fresh citrus scent for daily wear." },
+
+      { id: 5, name: "Ocean Breeze", price: 1100, description: "Cool aquatic scent for a refreshing feel." },
+      { id: 6, name: "Amber Love", price: 1350, description: "Warm amber notes blended with musk." },
+      { id: 7, name: "Musk Night", price: 1600, description: "Deep musky scent for evening wear." },
+      { id: 8, name: "Blossom Charm", price: 1150, description: "Light floral fragrance perfect for spring." },
+      { id: 9, name: "Tropical Touch", price: 1450, description: "Fruity and playful tropical essence." },
+      { id: 10, name: "Spicy Flame", price: 1700, description: "A spicy scent with a bold attitude." },
+      { id: 11, name: "Lavender Mood", price: 1250, description: "Relaxing lavender for a calm mood." },
+      { id: 12, name: "Elegant Wood", price: 1550, description: "Classic woody tones for confidence." },
+      { id: 13, name: "Spring Garden", price: 1300, description: "A bouquet of garden blooms." },
+      { id: 14, name: "Mystic Oud", price: 2200, description: "Traditional oud with a modern twist." },
+      { id: 15, name: "Honey Drop", price: 1400, description: "Sweet honey-scented freshness." },
+      { id: 16, name: "Cool Mint", price: 1050, description: "Icy minty aroma for hot days." },
+      { id: 17, name: "Black Musk", price: 1850, description: "Intense and bold black musk power." },
+      { id: 18, name: "Vanilla Dreams", price: 1350, description: "Soft and creamy vanilla fantasy." },
+      { id: 19, name: "Floral Silk", price: 1500, description: "Elegant florals with a silky finish." },
+      { id: 20, name: "Night Queen", price: 1999, description: "Sensual scent for special nights." },
+      { id: 21, name: "Lemon Bliss", price: 900, description: "Zesty and refreshing lemon tones." },
+      { id: 22, name: "Woody Mist", price: 1650, description: "Mystical woods and smoky layers." },
+      { id: 23, name: "Royal Touch", price: 2800, description: "Luxurious fragrance with class." },
+      { id: 24, name: "Daily Fresh", price: 800, description: "Simple and clean daily-use perfume." }
+    ];
+
+    const main = document.getElementById('main');
+    let cardHTML = '';
+
+    for (let i = 0; i < products.length; i++) {
+      const card = products[i];
+      cardHTML += `
+        <div class="card">
+          <h2>${card.name}</h2>
+          <p>${card.description}</p>
+          <h3>Price: Rs ${card.price}</h3>
+        </div>
+      `;
+    }
+
+    main.innerHTML = cardHTML;
+  </script>
+</body>
+</html>
+
+
+
+
+
+

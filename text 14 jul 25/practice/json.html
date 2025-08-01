@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div{
+            height: 200px;width: 200px;background-color: aquamarine;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+    <h1 id="h1"></h1>
+    <p id="paragraph"></p>
+    </div>
+
+    <script>
+        var a={
+            name:"perfume",
+            price: 12000
+        }
+        document.getElementById('h1').textContent=a.name;
+        document.getElementById('paragraph').textContent=a.price;
+
+    </script>
+</body>
+</html>

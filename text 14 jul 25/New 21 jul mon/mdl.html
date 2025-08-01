@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfume Catalog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    .card h3 {
+      color: #007b5e;
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .price {
+      color: #007b5e;
+      font-weight: bold;
+      font-size: 22px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Perfume Collection</h1>
+  <div class="grid" id="main"></div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h1 id="modalTitle"></h1>
+      <p id="modalDesc"></p>
+      <div class="price" id="modalPrice"></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Rose Perfume", price: 1200, description: "A floral scent with long-lasting freshness." },
+      { id: 2, name: "Oud Elegance", price: 2500, description: "Strong and woody fragrance for special occasions." },
+      { id: 3, name: "Vanilla Mist", price: 1500, description: "Sweet vanilla aroma that lingers all day." },
+      { id: 4, name: "Citrus Splash", price: 999, description: "Fresh citrus scent for daily wear." },
+      { id: 5, name: "Ocean Breeze", price: 1100, description: "Cool aquatic scent for a refreshing feel." },
+      { id: 6, name: "Amber Love", price: 1350, description: "Warm amber notes blended with musk." },
+      { id: 7, name: "Musk Night", price: 1600, description: "Deep musky scent for evening wear." },
+      { id: 8, name: "Blossom Charm", price: 1150, description: "Light floral fragrance perfect for spring." },
+      { id: 9, name: "Tropical Touch", price: 1450, description: "Fruity and playful tropical essence." },
+      { id: 10, name: "Spicy Flame", price: 1700, description: "A spicy scent with a bold attitude." },
+      { id: 11, name: "Lavender Mood", price: 1250, description: "Relaxing lavender for a calm mood." },
+      { id: 12, name: "Elegant Wood", price: 1550, description: "Classic woody tones for confidence." },
+      { id: 13, name: "Spring Garden", price: 1300, description: "A bouquet of garden blooms." },
+      { id: 14, name: "Mystic Oud", price: 2200, description: "Traditional oud with a modern twist." },
+      { id: 15, name: "Honey Drop", price: 1400, description: "Sweet honey-scented freshness." },
+      { id: 16, name: "Cool Mint", price: 1050, description: "Icy minty aroma for hot days." },
+      { id: 17, name: "Black Musk", price: 1850, description: "Intense and bold black musk power." },
+      { id: 18, name: "Vanilla Dreams", price: 1350, description: "Soft and creamy vanilla fantasy." },
+      { id: 19, name: "Floral Silk", price: 1500, description: "Elegant florals with a silky finish." },
+      { id: 20, name: "Night Queen", price: 1999, description: "Sensual scent for special nights." },
+      { id: 21, name: "Lemon Bliss", price: 900, description: "Zesty and refreshing lemon tones." },
+      { id: 22, name: "Woody Mist", price: 1650, description: "Mystical woods and smoky layers." },
+      { id: 23, name: "Royal Touch", price: 2800, description: "Luxurious fragrance with class." },
+      { id: 24, name: "Daily Fresh", price: 800, description: "Simple and clean daily-use perfume." }
+    ];
+
+    const main = document.getElementById('main');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(product) {
+      modalTitle.textContent = product.name;
+      modalDesc.textContent = product.description;
+      modalPrice.textContent = `Price: Rs ${product.price}`;
+      modal.style.display = 'flex';
+    }
+
+    function renderCards() {
+      main.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h2>${p.name}</h2>
+          <p>${p.description}</p>
+          <h3>Rs ${p.price}</h3>
+        `;
+        card.addEventListener('click', () => openModal(p));
+        main.appendChild(card);
+      });
+    }
+
+    closeModal.onclick = () => {
+      modal.style.display = 'none';
+    };
+
+    window.onclick = (event) => {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    renderCards();
+  </script>
+</body>
+</html>

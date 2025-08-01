@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="style.xsl"?>
+
+<menu>
+    <item>
+        <name>Zinger Burger</name>
+        <price>350</price>
+        <category>Fast Food</category>
+    </item>
+    <item>
+        <name>Fries</name>
+        <price>150</price>
+        <category>Snacks</category>
+    </item>
+    <item>
+        <name>Cold Drink</name>
+        <price>100</price>
+        <category>Beverages</category>
+    </item>
+</menu>

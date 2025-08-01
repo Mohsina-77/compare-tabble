@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main"></div>
+
+    <script>
+    
+            const products = [
+  {
+    id: 1,
+    name: "Rose Perfume",
+    price: 1200,
+    description: "A floral scent with long-lasting freshness.",
+    image: "rose-perfume.jpg"
+  },
+  {
+    id: 2,
+    name: "Oud Elegance",
+    price: 2500,
+    description: "Strong and woody fragrance for special occasions.",
+    image: "oud-elegance.jpg"
+  },
+  {
+    id: 3,
+    name: "Vanilla Mist",
+    price: 1500,
+    description: "Sweet vanilla aroma that lingers all day.",
+    image: "vanilla-mist.jpg"
+  },
+  {
+    id: 4,
+    name: "Citrus Splash",
+    price: 999,
+    description: "Fresh citrus scent for daily wear.",
+    image: "citrus-splash.jpg"
+  }
+];
+
+        var main = document.getElementById('main');
+        var data = '';
+
+        for(i=0;i<data.length;i++){
+            var card=data[i];
+            cardhtml+=`
+            <div class="card">
+                <h1>${card.name}</h1>
+                <p>${card.description}</p>
+                <h1>${card.price}</h1>
+            `
+            main.innerhtml=cardhtml;
+        }
+         
+        
+        
+        
+
+    </script>
+</body>
+</html>

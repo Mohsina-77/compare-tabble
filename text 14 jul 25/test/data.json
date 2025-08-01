@@ -1,0 +1,88 @@
+[
+  {
+    "id": 0,
+    "title": "Rose Perfume",
+    "description": "Floral scent with freshness.",
+    "price": 1200,
+    "category": "floral",
+    "img": "images/rose-perfume.jpg"
+  },
+  {
+    "id": 1,
+    "title": "Oud Elegance",
+    "description": "Woody and bold.",
+    "price": 2500,
+    "category": "woody",
+    "img": "images/oud-elegance.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Vanilla Mist",
+    "description": "Sweet vanilla lasting all day.",
+    "price": 1500,
+    "category": "sweet",
+    "img": "images/vanilla-mist.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Citrus Splash",
+    "description": "Citrus fresh daily wear.",
+    "price": 999,
+    "category": "fresh",
+    "img": "images/citrus-splash.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Musk Night",
+    "description": "Bold musky fragrance.",
+    "price": 1600,
+    "category": "musky",
+    "img": "images/musk-night.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Spring Garden",
+    "description": "Light floral garden scent.",
+    "price": 1300,
+    "category": "floral",
+    "img": "images/spring-garden.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Woody Mist",
+    "description": "Warm woody aroma.",
+    "price": 1550,
+    "category": "woody",
+    "img": "images/woody-mist.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Cool Mint",
+    "description": "Fresh cool mint breeze.",
+    "price": 1050,
+    "category": "fresh",
+    "img": "images/cool-mint.jpg"
+  },
+  {
+    "id": 0,
+    "title": "Lavender Mood",
+    "description": "Floral lavender for calmness.",
+    "price": 1250,
+    "category": "floral",
+    "img": "images/lavender-mood.jpg"
+  },
+  {
+    "title": "Honey Drop",
+    "description": "Sweet honey delight.",
+    "price": 1400,
+    "category": "sweet",
+    "img": "images/honey-drop.jpg"
+  },
+  {
+    "title": "Royal Touch",
+    "description": "Musky and luxurious.",
+    "price": 2800,
+    "category": "musky",
+    "img": "images/royal-touch.jpg"
+  }
+]

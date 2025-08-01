@@ -1,0 +1,32 @@
+const container = document.getElementById('container');
+    function displaycard(cards){
+    let cardhtml = '';
+
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      cardhtml += `
+        <div class="card">
+          <img src="${card.img}" alt="${card.title}" />
+          <h1>${card.title}</h1>
+          <p>${card.description}</p>
+          <h2>$${card.price}</h2>
+        </div>
+      `;
+    }
+
+    container.innerHTML = cardhtml;
+}
+
+
+displaycard(cardsData);
+
+function filter(category){
+    if(category == "all"){
+        displaycard(cardsData); 
+    }
+    else{
+       filteredCards = cardsData.filter(card => card.category === category);
+        displaycard(filteredCards);
+    }
+
+}
